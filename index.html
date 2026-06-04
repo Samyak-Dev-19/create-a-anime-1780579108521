@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Characters Showcase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #1E1E2F;
+            color: #FFFFFF;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeIn 2s ease;
+        }
+        
+        .cta-button {
+            background-color: #F5A623;
+            color: #1E1E2F;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeIn 2.5s ease;
+        }
+        
+        .cta-button:hover {
+            background-color: #E09612;
+            transform: translateY(-2px);
+        }
+        
+        /* Characters Section */
+        .characters {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .characters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .character-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-5px);
+            border-color: #F5A623;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .character-name {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .anime-title {
+            font-size: 1rem;
+            color: #F5A623;
+            margin-bottom: 15px;
+        }
+        
+        .species-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+        
+        .human-badge {
+            background-color: rgba(245, 166, 35, 0.2);
+            border: 1px solid #F5A623;
+        }
+        
+        .non-human-badge {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid #FFFFFF;
+        }
+        
+        .powers {
+            margin-bottom: 15px;
+        }
+        
+        .power-icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            margin-right: 8px;
+            background-color: #F5A623;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .power-icon::after {
+            content: "★";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #1E1E2F;
+            font-size: 14px;
+        }
+        
+        .character-description {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* About Section */
+        .about {
+            padding: 60px 0;
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+        
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .about p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        .sources {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .footer-links {
+            margin-top: 15px;
+        }
+        
+        .footer-links a {
+            color: #F5A623;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: #FFFFFF;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .characters-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .footer-links {
+                margin-top: 10px;
+            }
+            
+            .footer-links a {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Explore Iconic Anime Characters</h1>
+            <p>Who they are, where they're from, and what they can do.</p>
+            <button class="cta-button" id="browseButton">Browse Characters</button>
+        </div>
+    </section>
+    
+    <!-- Characters Section -->
+    <section class="characters" id="charactersSection">
+        <div class="container">
+            <h2 class="section-title">Featured Characters</h2>
+            <div class="characters-grid" id="charactersGrid">
+                <!-- Characters will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title">About This Showcase</h2>
+                <p>Celebrating the incredible diversity of anime characters from across countless series. From human heroes to supernatural beings, each character brings unique abilities and stories that captivate audiences worldwide.</p>
+                <div class="sources">
+                    <p>Character data sourced from various anime databases and fan resources. This showcase is for entertainment and educational purposes only.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>© 2026 Anime Characters Showcase – All Rights Reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Anime character data
+        const characters = [
+            {
+                name: "Goku",
+                anime: "Dragon Ball Z",
+                species: "Human/Saiyan",
+                human: false,
+                powers: 3,
+                description: "A Saiyan raised on Earth, Goku is known for his incredible strength, speed, and ability to transform into Super Saiyan forms."
+            },
+            {
+                name: "Naruto Uzumaki",
+                anime: "Naruto",
+                species: "Human",
+                human: true,
+                powers: 3,
+                description: "The host of the Nine-Tails fox and a ninja with extraordinary chakra control and the power of the Sage Mode."
+            },
+            {
+                name: "Demon Slayer - Tanjiro Kamado",
+                anime: "Demon Slayer",
+                species: "Human",
+                human: true,
+                powers: 2,
+                description: "A kind-hearted boy who becomes a demon slayer to avenge his family and save his sister Nezuko."
+            },
+            {
+                name: "Luffy Monkey D.",
+                anime: "One Piece",
+                species: "Human",
+                human: true,
+                powers: 3,
+                description: "A rubber-bodied pirate with the power of the Gomu Gomu no Mi, dreaming to become the Pirate King."
+            },
+            {
+                name: "Saitama",
+                anime: "One Punch Man",
+                species: "Human",
+                human: true,
+                powers: 5,
+                description: "A hero who can defeat any opponent with a single punch, though he seeks a worthy challenge."
+            },
+            {
+                name: "Eren Yeager",
+                anime: "Attack on Titan",
+                species: "Human/Titan",
+                human: false,
+                powers: 4,
+                description: "A young man with the power of the Attack Titan, fighting for freedom in a world besieged by giant Titans."
+            },
+            {
+                name: "Ichigo Kurosaki",
+                anime: "Bleach",
+                species: "Human/Soul Reaper",
+                human: false,
+                powers: 4,
+                description: "A high school student who gains Soul Reaper powers, protecting humans from evil spirits and hollows."
+            },
+            {
+                name: "Light Yagami",
+                anime: "Death Note",
+                species: "Human",
+                human: true,
+                powers: 2,
+                description: "A brilliant student who discovers a supernatural notebook that allows him to kill anyone by writing their name."
+            },
+            {
+                name: "Vegeta",
+                anime: "Dragon Ball Z",
+                species: "Saiyan",
+                human: false,
+                powers: 4,
+                description: "The proud prince of the Saiyan race, Vegeta possesses immense strength and a relentless drive to surpass Goku."
+            }
+        ];
+        
+        // Function to create character cards
+        function createCharacterCard(character) {
+            const card = document.createElement('div');
+            card.className = 'character-card';
+            
+            const speciesClass = character.human ? 'human-badge' : 'non-human-badge';
+            const speciesText = character.human ? 'Human' : 'Non-Human';
+            
+            // Create power icons
+            let powerIcons = '';
+            for (let i = 0; i < character.powers; i++) {
+                powerIcons += '<span class="power-icon"></span>';
+            }
+            
+            card.innerHTML = `
+                <h3 class="character-name">${character.name}</h3>
+                <p class="anime-title">${character.anime}</p>
+                <span class="species-badge ${speciesClass}">${speciesText}</span>
+                <div class="powers">${powerIcons}</div>
+                <p class="character-description">${character.description}</p>
+            `;
+            
+            return card;
+        }
+        
+        // Function to render all characters
+        function renderCharacters() {
+            const grid = document.getElementById('charactersGrid');
+            
+            characters.forEach(character => {
+                const card = createCharacterCard(character);
+                grid.appendChild(card);
+            });
+        }
+        
+        // Smooth scroll to characters section
+        document.getElementById('browseButton').addEventListener('click', function() {
+            document.getElementById('charactersSection').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCharacters();
+        });
+    </script>
+</body>
+</html>
